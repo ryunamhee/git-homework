@@ -1,0 +1,29 @@
+#!/bin/bash
+
+if [ $# -eq 0 ]; then
+    echo "usage: $0 file ..."
+    exit 1
+fi
+
+max_word=""
+max_len=0
+
+for file in "$@"
+do
+    if [ ! -f "$file" ]; then
+        echo "$file is not a regular file."
+        continue
+    fi
+
+    for word in $(cat "$file")
+    do
+        len=${#word}
+        if [ $len -gt $max_len ]; then
+            max_len=$len
+            max_word=$word
+        fi
+    done
+done
+
+echo "max word: $max_word"
+echo "max length: $max_len"
